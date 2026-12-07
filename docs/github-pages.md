@@ -6,7 +6,7 @@ Am 7. Dezember 2026 geprüft: 14 Tests und Release-Audit erfolgreich, alle zwöl
 
 ## Veröffentlichungsumfang
 
-Die Site besteht nur aus den zwölf in `scripts/release-files.js` aufgezählten App-Dateien plus `.nojekyll`. Tests, Browser-Teststeuerung, Dokumentation und Netlify-spezifische `_headers` sind nicht im Pages-Artefakt enthalten. Der Quellcode kann separat im GitHub-Repository sichtbar sein. Vor der ersten Veröffentlichung müssen deshalb sowohl Repository-Inhalt als auch Site-Artefakt geprüft sein.
+Die Site besteht nur aus den in `scripts/release-files.js` aufgezählten App-Dateien plus `.nojekyll`. In v0.2 sind es 18 Dateien einschliesslich der Wada-Daten, Quellenangabe und MIT-Lizenz. Tests, Browser-Teststeuerung, Repository-Dokumentation und Netlify-spezifische `_headers` sind nicht im Pages-Artefakt enthalten. Der Quellcode kann separat im GitHub-Repository sichtbar sein. Vor der Veröffentlichung müssen deshalb sowohl Repository-Inhalt als auch Site-Artefakt geprüft sein.
 
 ```sh
 node --test
@@ -30,7 +30,7 @@ Der Workflow benötigt nur `contents: read` für die Prüfungen sowie `pages: wr
 
 ## Prüfungen an der veröffentlichten URL
 
-Der Workflow prüft nach jedem Deployment mit `scripts/verify-deployment.js` die tatsächliche Verzeichnis-URL, `index.html` und alle zwölf App-Dateien bytegenau. Eine mit HTTP 200 ausgelieferte README gilt damit ausdrücklich als Fehler. Dieselbe Prüfung lässt sich manuell ausführen:
+Der Workflow prüft nach jedem Deployment mit `scripts/verify-deployment.js` die tatsächliche Verzeichnis-URL, `index.html` und alle explizit aufgelisteten App-Dateien bytegenau, einschliesslich Wada-Daten und Lizenz. Eine mit HTTP 200 ausgelieferte README gilt damit ausdrücklich als Fehler. Dieselbe Prüfung lässt sich manuell ausführen:
 
 ```sh
 node scripts/verify-deployment.js https://samueltraechslin-hash.github.io/fuzzy-happiness/

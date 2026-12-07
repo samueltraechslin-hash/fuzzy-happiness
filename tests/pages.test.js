@@ -32,14 +32,14 @@ test('service worker separates sibling Pages projects and caches only app files'
   const handlers = {};
   let urls, deleted = [];
   const origin = 'https://example.github.io/iro-pocket-color-scanner/';
-  const cacheKey = 'iro-shell:/iro-pocket-color-scanner/:v2';
+  const cacheKey = 'iro-shell:/iro-pocket-color-scanner/:v3';
   const code = await readFile(new URL('sw.js', root), 'utf8');
   const context = {
     URL, Set, Promise,
     self: { location: { href: origin + 'sw.js' }, addEventListener: (name, cb) => { handlers[name] = cb; }, skipWaiting: async () => {}, clients: { claim: async () => {} } },
     caches: {
       open: async key => { assert.equal(key, cacheKey); return { addAll: async list => { urls = list; }, match: async request => `cached:${request.url}` }; },
-      keys: async () => [cacheKey, 'iro-shell:/iro-pocket-color-scanner/:v1', 'iro-shell:/another-app/:v1', 'unrelated-cache'],
+      keys: async () => [cacheKey, 'iro-shell:/iro-pocket-color-scanner/:v2', 'iro-shell:/another-app/:v1', 'unrelated-cache'],
       delete: async key => { deleted.push(key); },
     },
     fetch: async () => { throw new Error('offline'); },
@@ -49,7 +49,7 @@ test('service worker separates sibling Pages projects and caches only app files'
   handlers.install({ waitUntil: p => { pending = p; } }); await pending;
   for (const path of urls) assert.ok(path === './' || PAGE_FILES.includes(path.slice(2)));
   handlers.activate({ waitUntil: p => { pending = p; } }); await pending;
-  assert.deepEqual(deleted, ['iro-shell:/iro-pocket-color-scanner/:v1']);
+  assert.deepEqual(deleted, ['iro-shell:/iro-pocket-color-scanner/:v2']);
   let response;
   handlers.fetch({ request: { method: 'GET', url: origin + 'styles.css' }, respondWith: p => { response = p; } });
   assert.equal(await response, `cached:${origin}styles.css`);

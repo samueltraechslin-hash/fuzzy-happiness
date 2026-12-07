@@ -1,0 +1,21 @@
+IRO – Wada colour data
+
+159 named colours and 348 combinations from the MIT-licensed
+dictionary-of-colour-combinations dataset by Matt DesLauriers.
+Original digital compilation: Dain M. Blodorn Kim (dblodorn/sanzo-wada).
+Historical colour combinations: Sanzo Wada, A Dictionary of Color Combinations.
+
+Source: https://github.com/mattdesl/dictionary-of-colour-combinations
+Pinned commit: c142bd0bc8049ea48db4da5eb397981f047e8ef4
+Source colors.json Git blob: 256dbc53d5e36f9d1c645950fc5c3e3b4ac94299
+Source license Git blob: fa3c78432a59cc2b4b50d03e5f3bd5712045c524
+
+wada-colors.json is an unmodified copy of that dataset. Palette membership,
+colour names, RGB/HEX values and original colour-array order are retained.
+Combinations are reconstructed by their existing IDs; none are generated.
+The catalogue contains 120 pairs, 120 triples and 108 four-colour combinations.
+
+The MIT copyright and permission notice is supplied in wada-LICENSE.txt.
+No book scans, book text or publisher layouts are included. This application
+is independent and is not an official publication of the artist or publisher.
+Screen colours and uncalibrated camera measurements are approximations.

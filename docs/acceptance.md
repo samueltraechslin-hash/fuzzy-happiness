@@ -74,6 +74,20 @@ Testadresse, Testdatum, iOS-Version, Safari-Version und Beobachtungen bei Durchf
 | Nach erstem Online-Aufruf offline neu öffnen | Grundgerüst aus Cache; Kamera je nach Safari-Berechtigung verfügbar, keine gespeicherten Kamerabilder | Offen |
 | Netzwerkprüfung während Messung | Keine Kamera-Uploads, keine externen Requests; nur statische App-Dateien beim Laden | Offen |
 
+## Wada-Paletten v0.2 – SAM-88 / SAM-90
+
+- [x] Vollständige verbindliche UI-Spezifikation in beiden Tickets hinterlegt; Begrenzung auf illustrative Paletten ersetzt.
+- [x] 159 Originalfarben und 348 vorhandene Kombinationen aus dem gepinnten MIT-Datensatz unverändert übernommen; Hash, vollständige Mitgliedschaften und Farbreihenfolge getestet. Quelle und Lizenz dokumentiert und in der App verlinkt.
+- [x] CIELAB-D65-Konvertierung und CIEDE2000 anhand veröffentlichter Referenzwerte geprüft. Alle exakten Datenbank-RGB-Werte liefern Distanz null.
+- [x] Kamerafarbe und nächstgelegene Wada-Farbe stehen nebeneinander oberhalb des Rasters. Scan fixiert beide; erneute Messung aktualisiert beide.
+- [x] Synthetischer Browser-Videostream mit `#F8B6BA` erkennt «Corinthian Pink» und zeigt sämtliche zwölf zugehörigen Kombinationen: 27, 43, 87, 97, 128, 169, 174, 206, 246, 254, 264, 342.
+- [x] Zweispaltiges Raster bei 390 Pixel Viewport-Breite: Kacheln 157,5 × 157,5 px, Rasterabstand 12 px und Radius 8 px. Zwei Farben als 78,75 px breite Hälften; drei als 52,5 px breite Flächen; vier als 78,75 × 78,75 px grosse Quadranten. Innere Abstände 0 px.
+- [x] Drei- und Vierfarb-Detailansichten, Originalnamen, HEX-Kopieraktion und Fokus-Rückkehr geprüft. Clipboard-Aufruf und manueller Auswahl-Fallback werden zusätzlich im Integrationstest geprüft; Kopieren auf dem realen iPhone bleibt Teil der Geräteabnahme.
+- [x] Detailansicht bei 320 Pixel Viewport-Breite ohne horizontales Überlaufen; 44 px grosse Kopier- und Schliessen-Bedienelemente.
+- [x] Keine Konsolenwarnungen oder -fehler im geprüften Browserablauf. Alle 23 automatisierten Tests bestanden, einschliesslich bestehender Kamera-/Scan-Regressionen und Datenintegrität.
+
+Der reale iPhone-12-/Safari-Test bleibt in SAM-89 offen. Diese Desktop- und Videotestbild-Prüfungen ersetzen ihn nicht.
+
 ## Durchführung
 
 - HTTPS-Testadresse: https://samueltraechslin-hash.github.io/fuzzy-happiness/

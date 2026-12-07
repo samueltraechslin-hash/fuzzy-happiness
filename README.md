@@ -1,4 +1,4 @@
-# IRO 色 — Pocket Color Scanner v0.1
+# IRO 色 — Pocket Color Scanner v0.2
 
 Statischer Kamera-Prototyp. Mobile-first, warmer Creme-Hintergrund `#F2EEE4`, dunkelgrüne Typografie und Bedienelemente `#353E34`, Live-Vorschau und dynamische Farbfläche. Kein Backend und keine Laufzeit-Abhängigkeiten.
 
@@ -20,6 +20,8 @@ Dann **http://localhost:4173** öffnen. Alternativ mit installiertem npm: `npm s
 4. «Farbe scannen» fixiert den zuletzt angezeigten Messwert. Das Kamerabild bleibt live; «FIXIERT» bezeichnet die Farbmessung.
 5. «Erneut messen» gibt die Messung wieder frei.
 
+Neben der Kamerafarbe erscheint die nächstgelegene Wada-Farbe. Darunter stehen **alle originalen Kombinationen zu diesem Farbton** in einem zweispaltigen Raster. Eine Kachel antippen, um das vergrösserte Farbquadrat, die Originalfarbnamen und HEX-Kopierbuttons zu öffnen. Scan fixiert auch die Farbzuordnung; die erneute Messung gibt sie wieder frei.
+
 Beim Wechsel in den Hintergrund oder Verlassen der Seite wird die Kamera gestoppt. Der letzte Farbwert bleibt während der geöffneten Sitzung sichtbar. «Kamera fortsetzen» startet eine neue Messung. Beim Neuladen gehen Messwerte verloren.
 
 ## Architektur
@@ -30,6 +32,9 @@ Beim Wechsel in den Hintergrund oder Verlassen der Seite wird die Kamera gestopp
 | `public/src/app.js` | UI-Zustände: bereit, startet, live, fixiert, pausiert, Fehler; Darstellung von Farbwerten und Messfläche |
 | `public/src/sources/camera.js` | Farbquelle: Rückkamera bevorzugen, Video starten, Bildausschnitt lokal lesen, Start/Stop und Ressourcenfreigabe |
 | `public/src/color.js` | Reine Funktionen: 40 × 40-Messbereich, Vorschau-Abbildung, RGB-Mittelwert, HEX, lesbare Textfarbe |
+| `public/src/color-matching.js`, `public/src/wada.js` | CIELAB D65 / CIEDE2000, vollständige Kombinationen in originaler Farbreihenfolge |
+| `public/src/palettes.js` | Vergleich, zweispaltiges Palettenraster, modale Detailansicht und HEX-Kopieren |
+| `public/data/` | 159 Wada-Farben / 348 Kombinationen, Quellenangabe und vollständige MIT-Lizenz |
 | `public/src/camera-errors.js` | Verständliche deutsche Fehlerhinweise |
 | `public/manifest.webmanifest`, `public/icons/` | Installationsdaten, 192/512-Pixel-PWA-Icons, 180-Pixel-Apple-Touch-Icon |
 | `public/sw.js` | Offline-App-Grundgerüst; ausschliesslich explizit aufgeführte statische App-Dateien |
@@ -39,6 +44,10 @@ Beim Wechsel in den Hintergrund oder Verlassen der Seite wird die Kamera gestopp
 Die Farbquelle stellt `start(): Promise<boolean>`, `pause()`, `resume()`, `stop()`, den Aktivitätsstatus `active` sowie die Callbacks `onSample({ rgb, ... })` und `onError(error)` bereit. Ein späteres ESP32-Modul kann RGB-Werte über denselben Callback liefern. Dafür wird die Quelle im Controller ersetzt; Kamera-Vorschau und kamerabezogene Hinweise müssten dann an die Sensoroberfläche angepasst werden. Farbverarbeitung und Farbdarstellung benötigen keine Videobilder.
 
 Die Kamera fragt `audio: false` und `facingMode: { ideal: 'environment' }` an. Das ist eine Rückkamera-Präferenz, keine Garantie für ein bestimmtes Objektiv. Bei einem Constraint-Fehler werden die Auflösungswünsche weggelassen; eine abgelehnte Berechtigung führt nicht zu einer zweiten Anfrage.
+
+### Originale Wada-Kombinationen
+
+Die vollständigen Farbdaten stammen aus dem MIT-lizenzierten Projekt `mattdesl/dictionary-of-colour-combinations` (gepinnt und hashgeprüft). Es werden keine Paletten generiert und keine Kombinationen künstlich begrenzt. 120 Zweier-, 120 Dreier- und 108 Viererkombinationen behalten die Farbreihenfolge des Datensatzes bei. Kamera- und Wada-sRGB werden konsistent nach CIELAB D65 umgerechnet und mit CIEDE2000 verglichen. Herkunft, Lizenz, Reihenfolge und die Abgrenzung gegenüber den Quell-Lab-Werten unter D50 sind in [docs/wada-data.md](docs/wada-data.md) dokumentiert.
 
 ### Messbereich
 
@@ -83,7 +92,7 @@ node scripts/check.js
 
 Die Node-Tests prüfen Mittelwert und HEX, den exakten Bildausschnitt, Vorschau-Beschnitt, Kontrast, Fehler, pausierte Messungen, Kamera-Freigabe und verspätet erteilte Berechtigungen. Ein UI-Integrationstest führt den echten Controller mit simulierten Video-/DOM-Schnittstellen durch Start, Scan, Freigabe, Hintergrund, Neustart und Berechtigungsfehler. `check.js` prüft Syntax, Manifest, PNG-Grössen und verlinkte App-/Offline-Dateien. Die PNG-Icons lassen sich mit `python scripts/create-icons.py` ohne Zusatzpakete neu erzeugen.
 
-Für einen reproduzierbaren Browser-Test zusätzlich `node scripts/serve-fixture.js` starten und **http://127.0.0.1:4174** öffnen. Der separate Testserver injiziert ausschliesslich auf diesem Test-Port eine Kamera aus `canvas.captureStream`: roter Hintergrund und exakt 40 × 40 Referenzpixel in der Mitte. Die Teststeuerung unterhalb der App wechselt zwischen Grün `#748570` und Blau `#2040D0` oder simuliert verweigerte Berechtigungen. Damit lassen sich Mittelwert, Messquadrat, Scan/Freigabe und Fehlerwiederholung im tatsächlichen Video-/Canvas-Pfad prüfen. Diese Teststeuerung liegt ausserhalb von `public/` und wird nicht veröffentlicht.
+Für einen reproduzierbaren Browser-Test zusätzlich `node scripts/serve-fixture.js` starten und **http://127.0.0.1:4174** öffnen. Der separate Testserver injiziert ausschliesslich auf diesem Test-Port eine Kamera aus `canvas.captureStream`: roter Hintergrund und exakt 40 × 40 Referenzpixel in der Mitte. Die Teststeuerung unterhalb der App wechselt zwischen Grün `#748570`, Blau `#2040D0` und dem exakten Wada-Rosa `#F8B6BA` oder simuliert verweigerte Berechtigungen. Wada-Rosa muss «Corinthian Pink» und sämtliche zwölf zugehörigen Kombinationen liefern. Damit lassen sich Mittelwert, Messquadrat, Scan/Freigabe, Matching, Paletten und Fehlerwiederholung im tatsächlichen Video-/Canvas-Pfad prüfen. Diese Teststeuerung liegt ausserhalb von `public/` und wird nicht veröffentlicht.
 
 Simulierte Kameradaten ersetzen keinen Gerätetest. Für die manuelle Abnahme und die dokumentierten Browser-Ergebnisse siehe [docs/acceptance.md](docs/acceptance.md).
 
@@ -92,5 +101,5 @@ Simulierte Kameradaten ersetzen keinen Gerätetest. Für die manuelle Abnahme un
 - Unkalibrierte Kamera: Licht, Schatten, Belichtung, Weissabgleich und Reflexionen beeinflussen die Farbe. Keine verlässliche Material- oder Druckfarbmessung.
 - Safari/iOS kann Kamera und PWA im Hintergrund beenden. Fortsetzen erfordert bewusstes Antippen; es wird keine dauerhafte Kamerasitzung vorausgesetzt.
 - Bei fehlender Rückkamera darf der Browser auf eine verfügbare Kamera ausweichen. Noch keine Objektiv-/Kameraauswahl, kein Blitz und keine Belichtungs-/Weissabgleich-Sperre.
-- Noch keine Paletten, Wada-Datenbank, Bluetooth oder externe Hardware. Die Paletten des späteren Projekt-MVP gehören nicht zu diesen zwei Tickets.
+- Noch kein Bluetooth und keine externe Hardware. Bei gesperrter Zwischenablage bietet die Detailansicht einen markierten HEX-Wert zum manuellen Kopieren an.
 - GitHub-Pages-Deployment ist verfügbar. Der reale Safari-Test auf iPhone 12 bleibt in **SAM-89** bis zur manuellen Prüfung offen.

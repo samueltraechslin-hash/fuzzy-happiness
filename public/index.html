@@ -21,7 +21,7 @@
     <main class="scanner">
       <header class="masthead">
         <a class="wordmark" href="./" aria-label="IRO Startseite">IRO <span lang="ja">色</span></a>
-        <span class="version">POCKET COLOR SCANNER <span>v0.1</span></span>
+        <span class="version">POCKET COLOR SCANNER <span>v0.2</span></span>
       </header>
 
       <section class="intro" aria-labelledby="title">
@@ -47,15 +47,23 @@
         <p class="preview-caption" id="preview-caption">Deine Farbe wartet draussen.</p>
       </section>
 
-      <div class="measurement-heading"><span>DEIN FARBTON</span><span id="measurement-state">Noch keine Messung</span></div>
-      <section class="color-card" id="color-card" aria-label="Gemessene Farbe">
-        <div class="color-values">
-          <span class="color-label">HEX</span>
-          <p id="hex"># — — — — — —</p>
-          <div class="rgb-line"><span>RGB</span><p id="rgb">— / — / —</p></div>
-        </div>
-        <svg class="color-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none"><circle cx="24" cy="24" r="18"/><path d="M24 0v12m0 24v12M0 24h12m24 0h12"/></svg>
-      </section>
+      <div class="measurement-heading"><span>DEIN FARBVERGLEICH</span><span id="measurement-state">Noch keine Messung</span></div>
+      <div class="color-comparison">
+        <section class="color-card" id="color-card" aria-label="Gemessene Kamerafarbe">
+          <div class="color-values">
+            <span class="color-label">KAMERA</span>
+            <p id="hex"># — — —</p>
+            <div class="rgb-line"><span>RGB</span><p id="rgb">— / — / —</p></div>
+          </div>
+        </section>
+        <section class="color-card" id="wada-card" aria-label="Nächstgelegene Wada-Farbe">
+          <div class="color-values">
+            <span class="color-label">NÄCHSTE WADA-FARBE</span>
+            <p id="wada-hex"># — — —</p>
+            <p id="wada-name">Noch kein Farbton</p>
+          </div>
+        </section>
+      </div>
 
       <div class="controls">
         <p class="status" id="status" role="status" aria-live="polite">Starte die Kamera und richte die Mitte auf eine Farbe.</p>
@@ -65,8 +73,29 @@
         </button>
         <p class="privacy"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="2"/><path d="M5.5 7V4a2.5 2.5 0 0 1 5 0v3"/></svg>Nur auf deinem Gerät. Keine Bilder werden gespeichert.</p>
       </div>
+      <section class="palettes" aria-labelledby="palette-title">
+        <p class="eyebrow">SANZO WADA</p>
+        <h2 id="palette-title" tabindex="-1">Farben im Einklang.</h2>
+        <p class="palette-count" id="palette-count">Die Kombinationen zu deinem Farbton.</p>
+        <p class="palette-empty" id="palette-empty" role="status">Die Wada-Farbkombinationen werden geladen …</p>
+        <button class="palette-retry" id="palette-retry" type="button" hidden>Farbdaten erneut laden</button>
+        <ul class="palette-grid" id="palette-grid" aria-label="Wada-Farbkombinationen"></ul>
+        <p class="palette-source" id="palette-source">Originale Farbkombinationen aus dem Wada-Datensatz</p>
+        <p class="palette-credit"><a href="./data/wada-CREDITS.txt">Datenquelle</a> · <a href="./data/wada-LICENSE.txt">MIT-Lizenz</a></p>
+      </section>
       <footer><span>IRO <span lang="ja">色</span></span><span>Farbe beginnt mit Hinsehen.</span></footer>
       <noscript><p class="noscript">Bitte aktiviere JavaScript, um die Kamera und Farbmessung zu verwenden.</p></noscript>
     </main>
+    <dialog class="palette-dialog" id="palette-dialog" aria-labelledby="palette-dialog-title" aria-describedby="palette-dialog-description">
+      <div class="palette-dialog-heading">
+        <div><p class="eyebrow">SANZO WADA</p><h2 id="palette-dialog-title">Farbkombination</h2></div>
+        <button class="palette-close" id="palette-close" type="button" aria-label="Detailansicht schliessen" autofocus>×</button>
+      </div>
+      <p class="palette-dialog-description" id="palette-dialog-description"></p>
+      <div class="palette-detail-square" id="palette-detail-square"></div>
+      <ul class="palette-detail-colors" id="palette-detail-colors" aria-label="Farbnamen und kopierbare HEX-Werte"></ul>
+      <p class="palette-copy-status" id="palette-copy-status" role="status" aria-live="polite"></p>
+      <input class="palette-copy-fallback" id="palette-copy-fallback" aria-label="HEX-Wert zum manuellen Kopieren" readonly hidden>
+    </dialog>
   </body>
 </html>
