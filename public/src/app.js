@@ -1,6 +1,7 @@
 import { regionInPreview, textColor, toHex } from './color.js';
 import { cameraErrorMessage } from './camera-errors.js';
 import { CameraSource } from './sources/camera.js';
+import { PaletteView } from './palettes.js';
 
 const $ = id => document.getElementById(id);
 const video = $('camera');
@@ -9,6 +10,7 @@ let state = 'idle';
 let sample = null;
 let hasFrame = false;
 const source = new CameraSource(video, { onSample: receiveSample, onError: showError });
+const palettes = new PaletteView();
 
 function status(message, error = false) {
   $('status').textContent = message;
@@ -49,6 +51,7 @@ function receiveSample(next) {
   $('rgb').textContent = `${next.rgb.r} / ${next.rgb.g} / ${next.rgb.b}`;
   $('color-card').style.backgroundColor = toHex(next.rgb);
   $('color-card').style.color = textColor(next.rgb);
+  palettes.update(next.rgb);
   if (!hasFrame) {
     hasFrame = true;
     status('Halte die Kamera ruhig. Mit Scan fixierst du deinen Farbton.');
