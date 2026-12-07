@@ -30,6 +30,14 @@ Der Workflow benötigt nur `contents: read` für die Prüfungen sowie `pages: wr
 
 ## Prüfungen an der veröffentlichten URL
 
+Der Workflow prüft nach jedem Deployment mit `scripts/verify-deployment.js` die tatsächliche Verzeichnis-URL, `index.html` und alle zwölf App-Dateien bytegenau. Eine mit HTTP 200 ausgelieferte README gilt damit ausdrücklich als Fehler. Dieselbe Prüfung lässt sich manuell ausführen:
+
+```sh
+node scripts/verify-deployment.js https://samueltraechslin-hash.github.io/fuzzy-happiness/
+```
+
+Falls die README erscheint, den zuletzt veröffentlichenden Lauf prüfen: Ein separater `pages-build-deployment`-Lauf mit Jekyll kann die Repository-Wurzel statt des `dist/`-Artefakts veröffentlichen. Als Pages-Quelle **GitHub Actions** beibehalten und ausschliesslich den Workflow **IRO checks and GitHub Pages** ausführen. `main / (root)` als Branch-Quelle zeigt in diesem Repository auf die Dokumentation; die App-Quelle liegt unter `public/`, das veröffentlichte App-Root wird unter `dist/` erstellt. Die App-Dateien müssen nicht in die Repository-Wurzel verschoben werden.
+
 - Hauptseite liefert HTTPS mit gültigem Zertifikat; HTTP wird auf HTTPS umgeleitet.
 - Manifest, alle JavaScript-Module, CSS und Icons liefern erfolgreiche Antworten unter demselben Projekt-Unterpfad.
 - `start_url`, `scope` und `id` im Manifest bleiben im App-Verzeichnis; Icongrössen 192 × 192, 512 × 512 und Apple-Touch-Icon 180 × 180.

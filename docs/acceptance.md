@@ -42,6 +42,17 @@ Die lokale App wurde im integrierten Chromium-Browser geprüft; das ist kein Saf
 
 Diese Deployment-Prüfung ist kein manueller iPhone-/Safari-Nachweis.
 
+## Reparatur: README statt App
+
+Am 7. Dezember 2026 wurde der Fehler reproduziert: Die Verzeichnis-URL und `index.html` lieferten eine Jekyll-README mit HTTP 200; Manifest und `src/app.js` lieferten HTTP 404. Ein späterer automatischer `pages-build-deployment`-Lauf hatte die Repository-Wurzel veröffentlicht und das IRO-`dist/`-Deployment überschrieben.
+
+- [x] Repository-Struktur und Workflow geprüft: App-Quelle `public/`, Veröffentlichung ausschliesslich aus `dist/`; Pages-Quelle steht auf GitHub Actions, HTTPS ist erzwungen.
+- [x] [IRO-Workflow erneut ausgeführt](https://github.com/samueltraechslin-hash/fuzzy-happiness/actions/runs/47838546119); direkte HTTPS-Prüfung bestätigt wieder die richtige App-`index.html` am Verzeichnis-Root und alle zwölf Assets bytegenau.
+- [x] Automatische Prüfung nach dem Deployment ergänzt. Sie vergleicht die tatsächlich ausgelieferte Startseite, `index.html` und Assets mit der App und schlägt bei README/Jekyll-HTML oder fehlenden/veralteten Dateien fehl.
+- [x] 17 lokale Tests bestanden, darunter drei Regressionstests für README mit HTTP 200, fehlende/falsche Assets und die korrekte App-Veröffentlichung.
+
+Der manuelle iPhone-12-Test bleibt offen.
+
 ## Manueller iPhone-Test (SAM-89)
 
 Testadresse, Testdatum, iOS-Version, Safari-Version und Beobachtungen bei Durchführung eintragen.
