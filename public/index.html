@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="theme-color" content="#F2EEE4">
+    <meta name="description" content="Entdecke die Farben um dich herum. IRO misst Farben mit deiner Kamera – direkt auf deinem Gerät.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="IRO">
+    <title>IRO 色 — Farben entdecken</title>
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <main class="scanner">
+      <header class="masthead">
+        <a class="wordmark" href="./" aria-label="IRO Startseite">IRO <span lang="ja">色</span></a>
+        <span class="version">POCKET COLOR SCANNER <span>v0.1</span></span>
+      </header>
+
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow">DIE WELT IN FARBE</p>
+        <h1 id="title">Ein Moment.<br>Ein Farbton.</h1>
+        <p>Entdecke die Farben, die dich umgeben.</p>
+      </section>
+
+      <section class="viewfinder" aria-label="Kameravorschau">
+        <video id="camera" autoplay muted playsinline aria-label="Livebild der Kamera"></video>
+        <div class="camera-placeholder" id="placeholder" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M7 16h9l4-5h8l4 5h9v23H7z"/><circle cx="24" cy="27" r="7"/></svg>
+          <span>Ein neuer Blick auf Farbe.</span>
+        </div>
+        <div class="preview-top">
+          <span class="badge" id="camera-badge" data-state="idle"><i></i><span id="badge-text">BEREIT</span></span>
+          <span class="preview-note">40 × 40 PX</span>
+        </div>
+        <div class="reticle" id="reticle" hidden aria-hidden="true">
+          <div class="reticle-guide"></div>
+          <div class="sample-area" id="sample-area"></div>
+        </div>
+        <p class="preview-caption" id="preview-caption">Deine Farbe wartet draussen.</p>
+      </section>
+
+      <div class="measurement-heading"><span>DEIN FARBTON</span><span id="measurement-state">Noch keine Messung</span></div>
+      <section class="color-card" id="color-card" aria-label="Gemessene Farbe">
+        <div class="color-values">
+          <span class="color-label">HEX</span>
+          <p id="hex"># — — — — — —</p>
+          <div class="rgb-line"><span>RGB</span><p id="rgb">— / — / —</p></div>
+        </div>
+        <svg class="color-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none"><circle cx="24" cy="24" r="18"/><path d="M24 0v12m0 24v12M0 24h12m24 0h12"/></svg>
+      </section>
+
+      <div class="controls">
+        <p class="status" id="status" role="status" aria-live="polite">Starte die Kamera und richte die Mitte auf eine Farbe.</p>
+        <button class="scan-button" id="scan-button" type="button">
+          <svg id="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="12" r="3"/></svg>
+          <span id="button-label">Kamera starten</span>
+        </button>
+        <p class="privacy"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="2"/><path d="M5.5 7V4a2.5 2.5 0 0 1 5 0v3"/></svg>Nur auf deinem Gerät. Keine Bilder werden gespeichert.</p>
+      </div>
+      <footer><span>IRO <span lang="ja">色</span></span><span>Farbe beginnt mit Hinsehen.</span></footer>
+      <noscript><p class="noscript">Bitte aktiviere JavaScript, um die Kamera und Farbmessung zu verwenden.</p></noscript>
+    </main>
+  </body>
+</html>
