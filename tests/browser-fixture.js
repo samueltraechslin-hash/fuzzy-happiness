@@ -33,6 +33,7 @@
     for (const [label, fn] of [
       ['Testfarbe Blau', () => { color = '#2040D0'; draw(); }],
       ['Testfarbe Grün', () => { color = '#748570'; draw(); }],
+      ['Testfarbe Wada-Rosa', () => { color = '#F8B6BA'; draw(); }],
       ['Test Berechtigung ablehnen', () => { permissionDenied = true; window.dispatchEvent(new Event('pagehide')); }],
       ['Test Berechtigung erlauben', () => { permissionDenied = false; }],
     ]) {
