@@ -1,5 +1,9 @@
 # IRO auf GitHub Pages
 
+**Veröffentlicht:** [IRO-PWA öffnen](https://samueltraechslin-hash.github.io/fuzzy-happiness/). [Repository](https://github.com/samueltraechslin-hash/fuzzy-happiness) · [Erster erfolgreicher Deployment-Lauf](https://github.com/samueltraechslin-hash/fuzzy-happiness/actions/runs/47816503365).
+
+Am 7. Dezember 2026 geprüft: 14 Tests und Release-Audit erfolgreich, alle zwölf veröffentlichten App-Dateien bytegleich zum geprüften Stand, korrekte Dateitypen, relative Manifest-/Icon-Pfade sowie HTTP-zu-HTTPS-Weiterleitung (301). Die Live-Seite wurde im Desktop-Browser mit mobiler Viewport-Breite geöffnet. Der manuelle iPhone-12-Test ist weiterhin offen.
+
 ## Veröffentlichungsumfang
 
 Die Site besteht nur aus den zwölf in `scripts/release-files.js` aufgezählten App-Dateien plus `.nojekyll`. Tests, Browser-Teststeuerung, Dokumentation und Netlify-spezifische `_headers` sind nicht im Pages-Artefakt enthalten. Der Quellcode kann separat im GitHub-Repository sichtbar sein. Vor der ersten Veröffentlichung müssen deshalb sowohl Repository-Inhalt als auch Site-Artefakt geprüft sein.

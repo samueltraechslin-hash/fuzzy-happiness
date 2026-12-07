@@ -14,6 +14,7 @@ Stand: 7. Dezember 2026. **Realer iPhone-12-Test: offen (SAM-89).** Keine Gerät
 - [x] Kamera wird beim Stoppen, bei Fehlern und verspäteter Berechtigungsantwort freigegeben.
 - [x] Controller: Hintergrund/Verlassen pausiert; Fortsetzen und Wiederholung nach Fehler funktionieren.
 - [x] JavaScript-Syntax, Manifest, Icon-Abmessungen und lokale Asset-Verweise.
+- [x] Pages-Projekt-Unterpfad für HTML, Module, Manifest und Icons sowie getrennte Offline-Caches für andere Projekte auf derselben Domain.
 
 Die automatisierten Kamera-/UI-Tests verwenden Test-Doubles, keine reale Kamera. Offene manuelle Tests bleiben davon unberührt.
 
@@ -30,6 +31,16 @@ Die lokale App wurde im integrierten Chromium-Browser geprüft; das ist kein Saf
 - [x] Querformat 844 × 390: keine horizontale Überbreite, Buttonhöhe 58 Pixel; zusätzliche Sichtprüfung mit 1024 Pixel Viewport-Breite.
 - [x] Keine Konsolenwarnungen/-fehler in den geprüften App- und synthetischen Kameraabläufen.
 - [x] Produktive App nach erstem Online-Aufruf bei gestopptem lokalem Server neu geladen: Oberfläche und Module werden offline aus dem Service-Worker-Cache geladen, keine Konsolenfehler.
+
+## GitHub-Pages-Deployment geprüft
+
+- [x] [Erster Pages-Workflow](https://github.com/samueltraechslin-hash/fuzzy-happiness/actions/runs/47816503365) erfolgreich; alle 14 Tests, Asset-Prüfung, Veröffentlichungscheck und Deployment bestanden.
+- [x] [Öffentliche Testadresse](https://samueltraechslin-hash.github.io/fuzzy-happiness/) erreichbar; HTTP leitet mit 301 auf HTTPS um.
+- [x] Alle zwölf App-Dateien liefern HTTP 200 und entsprechen bytegenau dem geprüften lokalen Stand. Manifest und Icons verwenden den richtigen Projekt-Unterpfad und die korrekten Dateitypen.
+- [x] Live-Seite bei 390 Pixel Viewport-Breite geprüft; keine Browser-Konsolenfehler. Ohne reale Kamera erscheint der vorgesehene Wiederholungshinweis.
+- [x] Keine Zugangsdaten oder privaten Bilder in veröffentlichten Dateien gefunden. GitHub verwendet nach freigegebener Datenschutzänderung eine No-Reply-Adresse für die Web-Commits.
+
+Diese Deployment-Prüfung ist kein manueller iPhone-/Safari-Nachweis.
 
 ## Manueller iPhone-Test (SAM-89)
 
@@ -54,6 +65,6 @@ Testadresse, Testdatum, iOS-Version, Safari-Version und Beobachtungen bei Durchf
 
 ## Durchführung
 
-- HTTPS-Testadresse: noch nicht veröffentlicht.
+- HTTPS-Testadresse: https://samueltraechslin-hash.github.io/fuzzy-happiness/
 - iPhone 12 / iOS / Safari: noch nicht getestet.
 - Desktop-Browser-Sichtprüfung und Video-Testbild: erfolgreich wie oben beschrieben.
