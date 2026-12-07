@@ -1,9 +1,11 @@
 // GitHub Pages projects share an origin. Keep each project's cache isolated.
 const CACHE_PREFIX = `iro-shell:${new URL('./', self.location.href).pathname}:`;
-const CACHE = `${CACHE_PREFIX}v2`;
+const CACHE = `${CACHE_PREFIX}v3`;
 const ASSETS = [
   './', './index.html', './styles.css', './manifest.webmanifest',
   './src/app.js', './src/color.js', './src/camera-errors.js', './src/sources/camera.js',
+  './src/color-matching.js', './src/wada.js', './src/palettes.js',
+  './data/wada-colors.json', './data/wada-LICENSE.txt', './data/wada-CREDITS.txt',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
 ];
 const assetUrls = new Set(ASSETS.map(path => new URL(path, self.location.href).href));
