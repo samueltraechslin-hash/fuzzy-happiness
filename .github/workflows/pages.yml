@@ -39,14 +39,23 @@ jobs:
     needs: check-and-package
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Deploy app
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify public URL serves the app index and matching assets
+        env:
+          IRO_PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: node scripts/verify-deployment.js "$IRO_PAGES_URL"
