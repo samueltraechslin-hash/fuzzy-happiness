@@ -10,7 +10,7 @@ export const REPOSITORY_FILES = [
   'package.json', 'README.md', 'netlify.toml',
   'docs/acceptance.md', 'docs/github-pages.md',
   'scripts/serve.js', 'scripts/serve-fixture.js', 'scripts/create-icons.py', 'scripts/check.js',
-  'scripts/release-files.js', 'scripts/build-pages.js', 'scripts/audit-release.js',
-  'tests/app.test.js', 'tests/camera.test.js', 'tests/color.test.js', 'tests/pages.test.js', 'tests/browser-fixture.js',
+  'scripts/release-files.js', 'scripts/build-pages.js', 'scripts/audit-release.js', 'scripts/verify-deployment.js',
+  'tests/app.test.js', 'tests/camera.test.js', 'tests/color.test.js', 'tests/pages.test.js', 'tests/deployment.test.js', 'tests/browser-fixture.js',
   'public/_headers', ...PAGE_FILES.map(path => `public/${path}`),
 ];
