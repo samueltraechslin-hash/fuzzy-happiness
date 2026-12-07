@@ -2,6 +2,8 @@
 
 Statischer Kamera-Prototyp. Mobile-first, warmer Creme-Hintergrund `#F2EEE4`, dunkelgrüne Typografie und Bedienelemente `#353E34`, Live-Vorschau und dynamische Farbfläche. Kein Backend und keine Laufzeit-Abhängigkeiten.
 
+**Live-Test:** [IRO auf GitHub Pages](https://samueltraechslin-hash.github.io/fuzzy-happiness/) — direkt in Safari auf dem iPhone öffnen. Der manuelle iPhone-12-Test ist noch offen.
+
 ## Starten
 
 Voraussetzung: Node.js 22 oder neuer. Im Projektordner:
@@ -60,13 +62,13 @@ node scripts/build-pages.js
 
 Vor einem Push `node scripts/audit-release.js` ausführen. Der Scan prüft die explizit freigegebenen Quelldateien und das App-Verzeichnis auf typische Geheimnisse, private Workspace-Links und unerwartete Dateien; PNG-Icons enthalten keine Text-/EXIF-Metadaten. `dist/` enthält ausschliesslich App-Dateien und `.nojekyll`, keine Dokumentation oder Tests. Das ersetzt die manuelle Prüfung vor einer ersten öffentlichen Veröffentlichung nicht.
 
-Repository und Pages lassen sich nach [docs/github-pages.md](docs/github-pages.md) einrichten. Die tatsächlich bestätigte Deployment-URL wird erst nach erfolgreicher Veröffentlichung eingetragen; ein manueller iPhone-Test bleibt bis zur Durchführung offen.
+Repository und Pages sind eingerichtet: [Quellcode](https://github.com/samueltraechslin-hash/fuzzy-happiness), [HTTPS-Testadresse](https://samueltraechslin-hash.github.io/fuzzy-happiness/). Einrichtung und Prüfungen stehen in [docs/github-pages.md](docs/github-pages.md); ein manueller iPhone-Test bleibt bis zur Durchführung offen.
 
 ### Andere statische HTTPS-Hosts (optional)
 
 Der Ordner **`public/`** ist die komplette veröffentlichbare App. Kein Build-Schritt erforderlich. Für Netlify ist `publish = "public"` in `netlify.toml` vorbereitet; alternativ nur den Inhalt von `public/` auf einem statischen HTTPS-Host bereitstellen. `_headers` wird von Hosts mit Netlify-kompatibler Header-Unterstützung ausgewertet. Bei anderen Hosts dieselben Header entsprechend konfigurieren.
 
-Für einen manuellen Netlify-Upload den Ordner `public/` als Site-Inhalt verwenden. Bei einer Repository-Anbindung im Root dieses Projekts keine Build-Anweisung und das Veröffentlichungsverzeichnis `public` wählen. Es wurde noch **keine Site veröffentlicht**.
+Für einen manuellen Netlify-Upload den Ordner `public/` als Site-Inhalt verwenden. Bei einer Repository-Anbindung im Root dieses Projekts keine Build-Anweisung und das Veröffentlichungsverzeichnis `public` wählen.
 
 Safari braucht für `getUserMedia` einen sicheren Kontext. `http://localhost` ist nur auf dem Entwicklungsgerät geeignet; `http://<PC-IP>:4173` auf dem iPhone erfüllt das nicht. Für das iPhone eine echte HTTPS-Adresse mit gültigem Zertifikat verwenden. Kein `file://` und keine Zertifikatswarnung umgehen. API-Referenzen: [getUserMedia](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia), [videoWidth](https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/videoWidth).
 
@@ -91,4 +93,4 @@ Simulierte Kameradaten ersetzen keinen Gerätetest. Für die manuelle Abnahme un
 - Safari/iOS kann Kamera und PWA im Hintergrund beenden. Fortsetzen erfordert bewusstes Antippen; es wird keine dauerhafte Kamerasitzung vorausgesetzt.
 - Bei fehlender Rückkamera darf der Browser auf eine verfügbare Kamera ausweichen. Noch keine Objektiv-/Kameraauswahl, kein Blitz und keine Belichtungs-/Weissabgleich-Sperre.
 - Noch keine Paletten, Wada-Datenbank, Bluetooth oder externe Hardware. Die Paletten des späteren Projekt-MVP gehören nicht zu diesen zwei Tickets.
-- HTTPS-Veröffentlichung und realer Safari-Test auf iPhone 12 sind Teil von **SAM-89** und bleiben bis zur manuellen Prüfung offen.
+- GitHub-Pages-Deployment ist verfügbar. Der reale Safari-Test auf iPhone 12 bleibt in **SAM-89** bis zur manuellen Prüfung offen.
